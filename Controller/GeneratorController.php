@@ -207,7 +207,7 @@ class GeneratorController extends BaseController
 
             /** @var SubtaskGeneratorModel $model */
             $model    = $this->getGeneratorModel();
-            $subtasks = $model->generate($prompt, $profileId);
+            $subtasks = $model->generate($prompt, $profileId, (int) $task['project_id'], (int) $task['id']);
 
             $this->response->json(['subtasks' => $subtasks]);
         } catch (SubtaskGeneratorRefused $e) {

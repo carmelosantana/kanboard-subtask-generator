@@ -76,9 +76,11 @@ class RoutingTest extends Base
         $model = new class($this->container) extends SubtaskGeneratorModel {
             public array $generateCalls = [];
             public array $prompts = [];
-            public function generate(string $prompt, ?string $profileId = null): array
+            public array $targets = [];
+            public function generate(string $prompt, ?string $profileId = null, ?int $projectId = null, ?int $taskId = null): array
             {
                 $this->prompts[] = $prompt;
+                $this->targets[] = [$projectId, $taskId];
                 $this->generateCalls[] = $profileId;
                 return ['A'];
             }
@@ -108,10 +110,11 @@ class RoutingTest extends Base
         $this->assertNotSame('', $features['subtaskgenerator.generate']['label']);
     }
 
-    public function testPluginJsonRequiresAiConnector140(): void
+    public function testPluginJsonRequiresAiConnector170(): void
     {
         $json = json_decode(file_get_contents(dirname(__DIR__) . '/plugin.json'), true);
-        $this->assertSame('1.4.0', $json['requires'][0]['min_version']);
+        $this->assertSame('1.7.0', $json['requires'][0]['min_version']); // usage attribution for Purser
+        $this->assertStringEndsWith('and attributes its AI spend for Purser', $json['requires'][0]['reason']);
         $this->assertArrayNotHasKey('recommends', $json);
     }
 
@@ -133,6 +136,7 @@ class RoutingTest extends Base
 
         $this->assertSame([['subtaskgenerator.generate', $projectId, 'forged-or-not']], $registry->resolveCalls);
         $this->assertSame(['p-resolved'], $model->generateCalls, 'the provider gets resolve()\'s answer, never the posted value');
+        $this->assertSame([[$projectId, $taskId]], $model->targets, 'generation is attributed to the task and its project');
     }
 
     public function testAForgedPickIsNeverPassedToTheModel(): void

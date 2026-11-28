@@ -8,6 +8,6 @@
     "kanboard_version": ">=1.2.47",
     "php_version": ">=8.4",
     "requires": [
-        { "plugin": "AiConnector", "min_version": "1.4.0", "reason": "provides the AI provider backend" }
+        { "plugin": "AiConnector", "min_version": "1.7.0", "reason": "provides the AI provider backend, and attributes its AI spend for Purser" }
     ]
 }

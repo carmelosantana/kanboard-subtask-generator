@@ -46,10 +46,11 @@ class SubtaskGeneratorModel extends Base
     /** The AiConnector routing feature id (also the AiQuota feature). */
     public const FEATURE = 'subtaskgenerator.generate';
 
-    private ?ProviderRegistry $injectedRegistry = null;
+    /** A ProviderRegistry or a test stand-in (has structured(), and withAttribution() on AiConnector 1.7.0+). */
+    private ?object $injectedRegistry = null;
 
     /** Inject a registry (with a fake provider) so unit tests make no network call. */
-    public function setRegistry(ProviderRegistry $registry): void
+    public function setRegistry(object $registry): void
     {
         $this->injectedRegistry = $registry;
     }
@@ -67,11 +68,13 @@ class SubtaskGeneratorModel extends Base
      *
      * @param  string      $prompt    Free-text prompt (task title + description).
      * @param  string|null $profileId AiConnector profile id (null → default).
+     * @param  int|null    $projectId The task's project, for usage attribution (Purser).
+     * @param  int|null    $taskId    The task, for usage attribution (Purser).
      * @return string[]               Normalised, deduped, clamped titles.
      * @throws SubtaskGeneratorRefused when AiConnector's quota or input cap refuses the call.
      * @throws \RuntimeException on provider error (caller must catch).
      */
-    public function generate(string $prompt, ?string $profileId = null): array
+    public function generate(string $prompt, ?string $profileId = null, ?int $projectId = null, ?int $taskId = null): array
     {
         $registry = $this->injectedRegistry ?? new ProviderRegistry($this->container);
 
@@ -86,6 +89,10 @@ class SubtaskGeneratorModel extends Base
             throw new SubtaskGeneratorRefused($refusal);
         }
 
+        // AiConnector 1.7.0+ attributes the spend for Purser; older versions are called as before.
+        if (method_exists($registry, 'withAttribution')) {
+            $registry = $registry->withAttribution(['feature' => self::FEATURE, 'project_id' => $projectId, 'task_id' => $taskId]);
+        }
         $decoded = $registry->structured($messages, json_encode(self::SCHEMA), $profileId);
 
         return $this->normalise($decoded);
