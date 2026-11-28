@@ -2,6 +2,12 @@
 
 All notable changes to SubtaskGenerator will be documented here.
 
+## [Unreleased]
+
+### Changed
+
+- Generating subtasks is attributed for Purser: each AI call carries the **Generate subtasks** feature, the task and its project. Requires AI Connector 1.7.0 (was 1.4.0); 1.4–1.6 still works, without Purser attribution.
+
 ## [1.2.0] - 2026-11-27
 
 ### Fixed
