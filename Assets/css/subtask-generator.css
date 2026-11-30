@@ -1,0 +1,22 @@
+.sg-results {
+    margin-top: var(--space-4, 16px);
+}
+
+.sg-candidate-list {
+    margin-bottom: var(--space-3, 12px);
+}
+
+.sg-create-actions {
+    margin-top: var(--space-2, 8px);
+}
+
+.sg-candidate-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 8px);
+    margin-bottom: 6px;
+}
+
+.sg-candidate-row > .form-control {
+    flex: 1;
+}

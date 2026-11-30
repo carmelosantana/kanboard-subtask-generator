@@ -55,12 +55,12 @@
 </form>
 
 <?php /* ── Phase 2: results checklist (hidden until generate returns) ──────── */ ?>
-<div id="sg-results" style="display:none; margin-top:16px;">
+<div id="sg-results" class="sg-results" hidden>
     <p class="form-help" id="sg-results-label">
         <?= t('Review the suggested subtasks. Uncheck any you do not want, then click Create.') ?>
     </p>
 
-    <div id="sg-candidate-list" style="margin-bottom:12px;"></div>
+    <div id="sg-candidate-list" class="sg-candidate-list"></div>
 
     <?php /* Create form — posts selected/edited titles to create() */ ?>
     <form method="post"
@@ -73,7 +73,7 @@
         <?php /* titles[] hidden inputs are appended here dynamically by Assets/js/subtask-generator.js */ ?>
         <div id="sg-hidden-titles"></div>
 
-        <div class="form-actions" style="margin-top:8px;">
+        <div class="form-actions sg-create-actions">
             <button type="button" id="sg-regenerate-btn" class="btn btn-grey">
                 <?= t('Regenerate') ?>
             </button>
@@ -85,7 +85,7 @@
     </form>
 </div>
 
-<div id="sg-error" style="display:none;" class="alert alert-error"></div>
-<div id="sg-loading" style="display:none;" class="alert alert-info">
+<div id="sg-error" class="alert alert-error" hidden></div>
+<div id="sg-loading" class="alert alert-info" hidden>
     <?= t('Generating subtasks, please wait…') ?>
 </div>

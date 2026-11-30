@@ -115,7 +115,9 @@ class RoutingTest extends Base
         $json = json_decode(file_get_contents(dirname(__DIR__) . '/plugin.json'), true);
         $this->assertSame('1.7.0', $json['requires'][0]['min_version']); // usage attribution for Purser
         $this->assertStringEndsWith('and attributes its AI spend for Purser', $json['requires'][0]['reason']);
-        $this->assertArrayNotHasKey('recommends', $json);
+        $recommendations = array_column($json['recommends'] ?? [], null, 'plugin');
+        $this->assertSame('2.3.0', $recommendations['Harbor']['min_version'] ?? null);
+        $this->assertNotContains('Harbor', array_column($json['requires'], 'plugin'));
     }
 
     public function testTheGateChecksForResolve(): void

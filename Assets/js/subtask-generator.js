@@ -1,9 +1,7 @@
 /**
  * SubtaskGenerator — modal interaction script.
  *
- * Injected globally via Plugin.php (template:layout:js).
- * Guards on the presence of #sg-generate-form before doing anything,
- * so it is a strict no-op on all other pages.
+ * Loaded on task pages and generator routes via Plugin.php (template:layout:js).
  *
  * Uses EVENT DELEGATION on `document` for the Generate, Regenerate, and Create
  * button handlers. This is required because Kanboard opens the modal by fetching
@@ -24,11 +22,11 @@
     // ── Show / hide helpers ───────────────────────────────────────────────────
 
     function show(el) {
-        if (el) { el.style.display = ''; }
+        if (el) { el.hidden = false; }
     }
 
     function hide(el) {
-        if (el) { el.style.display = 'none'; }
+        if (el) { el.hidden = true; }
     }
 
     // ── Candidate row renderer ────────────────────────────────────────────────
@@ -46,7 +44,6 @@
     function renderRow(candidateList, title, index) {
         var row = document.createElement('div');
         row.className = 'sg-candidate-row';
-        row.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:6px;';
 
         var chk = document.createElement('input');
         chk.type = 'checkbox';
@@ -59,7 +56,6 @@
         inp.className = 'form-control';
         inp.id = 'sg-title-' + index;
         inp.value = title;   // XSS-safe: .value, not innerHTML
-        inp.style.cssText = 'flex:1;';
         inp.setAttribute('data-index', index);
 
         row.appendChild(chk);

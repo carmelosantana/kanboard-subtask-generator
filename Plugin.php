@@ -36,10 +36,31 @@ class Plugin extends Base
             ['id' => SubtaskGeneratorModel::FEATURE, 'label' => t('Generate subtasks'), 'plugin' => 'SubtaskGenerator'],
         ]);
 
-        // ── External JS (CSP-safe, event-delegated modal interaction) ────────
-        $this->hook->on('template:layout:js', [
-            'template' => 'plugins/SubtaskGenerator/Assets/js/subtask-generator.js',
-        ]);
+        $this->hook->on('kit:modules', static fn (string $controller, ?string $plugin): array =>
+            $controller === 'SubtaskGeneratorSettingsController' && $plugin === 'SubtaskGenerator' ? ['settings'] : []
+        );
+
+        // Register after routing, wherever core renders the task sidebar or the generator runs.
+        $this->on('app.bootstrap', function (): void {
+            $controller = $this->router->getController();
+            $plugin = $this->router->getPlugin();
+            $action = strtolower($this->router->getAction());
+            $usesTaskSidebar = $plugin === '' && match ($controller) {
+                'TaskViewController' => in_array($action, ['show', 'analytics', 'timetracking', 'transitions'], true),
+                'ActivityController' => $action === 'task',
+                'CommentController', 'CommentMailController' => in_array($action, ['create', 'save'], true),
+                'TaskMailController' => in_array($action, ['create', 'send'], true),
+                default => false,
+            };
+            if ($usesTaskSidebar || ($plugin === 'SubtaskGenerator' && $controller === 'GeneratorController')) {
+                $this->hook->on('template:layout:js', [
+                    'template' => 'plugins/SubtaskGenerator/Assets/js/subtask-generator.js',
+                ]);
+                $this->hook->on('template:layout:css', [
+                    'template' => 'plugins/SubtaskGenerator/Assets/css/subtask-generator.css',
+                ]);
+            }
+        });
 
         // ── Sidebar link in Settings nav ─────────────────────────────────────
         $this->hook->on('template:config:sidebar', [

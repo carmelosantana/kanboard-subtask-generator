@@ -9,5 +9,8 @@
     "php_version": ">=8.4",
     "requires": [
         { "plugin": "AiConnector", "min_version": "1.7.0", "reason": "provides the AI provider backend, and attributes its AI spend for Purser" }
+    ],
+    "recommends": [
+        { "plugin": "Harbor", "min_version": "2.3.0", "reason": "provides the admin settings layout and save bar" }
     ]
 }

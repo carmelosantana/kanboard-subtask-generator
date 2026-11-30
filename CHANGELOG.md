@@ -2,6 +2,13 @@
 
 All notable changes to SubtaskGenerator will be documented here.
 
+## [Unreleased]
+
+### Changed
+
+- The admin settings page uses Harbor 2.3.0's settings kit when available and works with Kanboard's standard controls without Harbor.
+- The Generate subtasks modal uses external styles, with its script and stylesheet loaded only on task sidebar and generator routes.
+
 ## [1.3.0] — 2026-11-30
 
 ### Changed
