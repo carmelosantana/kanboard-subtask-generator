@@ -2,7 +2,7 @@
 
 All notable changes to SubtaskGenerator will be documented here.
 
-## [Unreleased]
+## [1.3.0] — 2026-11-30
 
 ### Changed
 
