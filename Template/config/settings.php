@@ -1,5 +1,5 @@
 <div class="page-header">
-    <h2><?= t('Subtask Generator — Settings') ?></h2>
+    <h2><?= t('Subtask Generator') ?></h2>
 </div>
 
 <div data-slot="settings-page" data-layout="split">
@@ -15,7 +15,7 @@
         <?= $this->form->csrf() ?>
 
         <section data-slot="settings-section">
-            <header><h3><?= t('Generation Limits') ?></h3></header>
+            <header><h3><?= t('Generation limits') ?></h3></header>
             <div data-part="body">
                 <div data-slot="setting" data-width="xs">
                     <?= $this->form->label(t('Maximum subtasks to generate'), 'sg_max_subtasks') ?>

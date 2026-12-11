@@ -18,7 +18,7 @@ class PluginTest extends Base
         $plugin = new Plugin($this->container);
 
         $this->assertSame('SubtaskGenerator', $plugin->getPluginName());
-        $this->assertSame('1.4.0', $plugin->getPluginVersion());
+        $this->assertSame('1.4.1', $plugin->getPluginVersion());
         $this->assertNotEmpty($plugin->getPluginDescription());
         $this->assertNotEmpty($plugin->getPluginAuthor());
         $this->assertNotEmpty($plugin->getPluginHomepage());
@@ -28,7 +28,7 @@ class PluginTest extends Base
     public function testPluginJsonRequiresAiConnector(): void
     {
         $json = json_decode(file_get_contents(__DIR__ . '/../plugin.json'), true);
-        $this->assertSame('1.4.0', $json['version']);
+        $this->assertSame('1.4.1', $json['version']);
         $this->assertSame(['AiConnector'], array_column($json['requires'], 'plugin'));
     }
 
