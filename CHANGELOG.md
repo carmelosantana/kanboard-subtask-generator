@@ -2,6 +2,11 @@
 
 All notable changes to SubtaskGenerator will be documented here.
 
+## 1.4.1 — 2026-12-11
+
+- The settings sidebar marks Subtask Generator as the current page.
+- Clearer headings on the settings page.
+
 ## 1.4.0 — 2026-11-30
 
 ### Changed
